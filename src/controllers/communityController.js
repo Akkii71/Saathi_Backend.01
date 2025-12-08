@@ -1,4 +1,4 @@
-const prisma = require('../prismaClient');
+const prisma = require('../prismaclient');
 
 
 // READ with Search, Filter, Sort, Pagination
