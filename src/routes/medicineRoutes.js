@@ -7,5 +7,10 @@ const authenticateToken = require('../middleware/authMiddleware');
 router.get('/', authenticateToken, getMedicines);
 router.post('/', authenticateToken, addMedicine);
 router.delete('/:id', authenticateToken, deleteMedicine);
+// Add this line
+const { updateMedicine } = require('../controllers/medicineController');
+// Add this route
+router.put('/:id', authenticateToken, updateMedicine);
+
 
 module.exports = router;

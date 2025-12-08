@@ -58,3 +58,23 @@ exports.deleteMedicine = async (req, res) => {
     res.status(500).json({ error: 'Failed to delete medicine' });
   }
 };
+// ... existing get, add, delete ...
+
+// UPDATE Medicine
+exports.updateMedicine = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { name, time } = req.body;
+
+    const med = await prisma.medicine.findFirst({ where: { id: parseInt(id), userId: req.user.userId }});
+    if (!med) return res.status(404).json({ error: 'Not found' });
+
+    const updated = await prisma.medicine.update({
+      where: { id: parseInt(id) },
+      data: { name, time }
+    });
+    res.json(updated);
+  } catch (error) {
+    res.status(500).json({ error: 'Error updating medicine' });
+  }
+};
