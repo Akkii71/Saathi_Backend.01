@@ -9,13 +9,19 @@ const communityRoutes = require('./routes/communityRoutes');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Middleware
-app.use(cors());
+// --- FIXED CORS MIDDLEWARE ---
+app.use(cors({
+  origin: '*', // Allow any frontend domain (Fixes the CORS error)
+  methods: ['GET', 'POST', 'PUT', 'DELETE'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}));
+
 app.use(express.json());
-app.use('/api/community', communityRoutes);
+
 // Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/medicines', medicineRoutes);
+app.use('/api/community', communityRoutes);
 
 // Simple health check route
 app.get('/', (req, res) => {
